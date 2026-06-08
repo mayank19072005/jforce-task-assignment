@@ -1,29 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // DOM ELEMENT SELECTORS
+  
   const authPanel = document.getElementById('auth-panel');
   const dashboardPanel = document.getElementById('dashboard-panel');
   const notificationContainer = document.getElementById('notification-container');
   const globalLoader = document.getElementById('global-loader');
   
-  // Forms
   const loginForm = document.getElementById('login-form');
   const registerForm = document.getElementById('register-form');
   const addExpenseForm = document.getElementById('add-expense-form');
   
-  // Navigation Links
   const goToRegisterBtn = document.getElementById('go-to-register');
   const goToLoginBtn = document.getElementById('go-to-login');
   
-  // Dashboard Elements
   const dashFullNameTitle = document.getElementById('dash-fullname-title');
   const logoutBtn = document.getElementById('logout-btn');
   
-  // Views
   const welcomeView = document.getElementById('dashboard-welcome-view');
   const formView = document.getElementById('dashboard-form-view');
   const listView = document.getElementById('dashboard-list-view');
   
-  // View Nav Buttons
   const navToAdd = document.getElementById('nav-to-add');
   const navToList = document.getElementById('nav-to-list');
   const formBackBtn = document.getElementById('form-back-btn');
@@ -42,10 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let loadedExpenses = [];
 
-  // SESSION CHECK
   checkSession();
 
-  // EVENT LISTENERS
   goToRegisterBtn.addEventListener('click', () => switchFormView('register'));
   goToLoginBtn.addEventListener('click', () => switchFormView('login'));
   loginForm.addEventListener('submit', handleLoginSubmit);
@@ -57,7 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
     switchTrackerView('welcome');
   });
 
-  // View navigation listeners
   navToAdd.addEventListener('click', () => {
     exitEditMode();
     switchTrackerView('form');
@@ -82,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     switchTrackerView('form');
   });
 
-  // VIEW NAVIGATION & SWAPPING
   function switchFormView(view) {
     loginForm.style.opacity = '0';
     registerForm.style.opacity = '0';
@@ -124,12 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 200);
   }
 
-  // FORM ERROR HANDLING
   function clearFormErrors() {
     document.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; });
   }
 
-  // Highlight elements on validation error
   function showInputError(inputId, errorText) {
     const errorElement = document.getElementById(`${inputId}-error`);
     if (errorElement) {
@@ -137,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // TOAST NOTIFICATIONS SYSTEM
   function showToast(type, title, message) {
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
@@ -155,7 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
-  // API SESSION
   async function checkSession() {
     try {
       const res = await fetch('/api/auth/me');
@@ -200,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // LOGIN & REGISTER
   async function handleLoginSubmit(e) {
     e.preventDefault();
     clearFormErrors();
@@ -312,7 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // EXPENSE TRACKER MANAGEMENT
   function setTodayDate() {
     const dateInput = document.getElementById('expense-date');
     if (dateInput) {

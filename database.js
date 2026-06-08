@@ -1,11 +1,9 @@
 const mongoose = require('mongoose');
 
-// Helper to escape regex special characters
 function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-// Subdocument Schema for Expenses
 const ExpenseSchema = new mongoose.Schema({
   title: { type: String, required: true },
   amount: { type: Number, required: true },
@@ -16,7 +14,6 @@ const ExpenseSchema = new mongoose.Schema({
   timestamps: { createdAt: 'createdAt', updatedAt: 'updatedAt' }
 });
 
-// Document Schema for Users
 const UserSchema = new mongoose.Schema({
   username: { type: String, required: true, unique: true, index: true },
   password: { type: String, required: true },
@@ -27,7 +24,6 @@ const UserSchema = new mongoose.Schema({
   timestamps: { createdAt: 'createdAt', updatedAt: 'updatedAt' }
 });
 
-// Serialization transform options to map MongoDB's _id to id
 const transformOptions = {
   virtuals: true,
   versionKey: false,
@@ -40,7 +36,6 @@ const transformOptions = {
   }
 };
 
-// Apply options to schemas
 ExpenseSchema.set('toJSON', transformOptions);
 ExpenseSchema.set('toObject', transformOptions);
 UserSchema.set('toJSON', transformOptions);
@@ -48,7 +43,6 @@ UserSchema.set('toObject', transformOptions);
 
 const User = mongoose.model('User', UserSchema);
 
-// Find user by username
 async function findUserByUsername(username) {
   if (!username) return null;
   try {
@@ -59,7 +53,6 @@ async function findUserByUsername(username) {
   }
 }
 
-// Find user by email
 async function findUserByEmail(email) {
   if (!email) return null;
   try {
@@ -70,7 +63,6 @@ async function findUserByEmail(email) {
   }
 }
 
-// Create new user
 async function createUser(userData) {
   try {
     const newUser = new User({
@@ -91,7 +83,6 @@ async function createUser(userData) {
   }
 }
 
-// Get user expenses
 async function getUserExpenses(userId) {
   try {
     const user = await User.findById(userId);
@@ -102,7 +93,6 @@ async function getUserExpenses(userId) {
   }
 }
 
-// Add user expense
 async function addUserExpense(userId, expenseData) {
   try {
     const user = await User.findById(userId);
@@ -119,7 +109,6 @@ async function addUserExpense(userId, expenseData) {
     user.expenses.push(newExpense);
     const savedUser = await user.save();
     
-    // Return the newly added expense (which has the MongoDB generated id)
     const addedExpense = savedUser.expenses[savedUser.expenses.length - 1];
     return addedExpense ? addedExpense.toObject() : null;
   } catch (error) {
@@ -128,7 +117,6 @@ async function addUserExpense(userId, expenseData) {
   }
 }
 
-// Delete user expense
 async function deleteUserExpense(userId, expenseId) {
   try {
     const user = await User.findById(userId);
@@ -146,7 +134,6 @@ async function deleteUserExpense(userId, expenseId) {
   }
 }
 
-// Update user expense
 async function updateUserExpense(userId, expenseId, updatedData) {
   try {
     const user = await User.findById(userId);
@@ -171,7 +158,7 @@ async function updateUserExpense(userId, expenseId, updatedData) {
 }
 
 module.exports = {
-  User, // Exporting User model for migration scripts if needed
+  User,
   findUserByUsername,
   findUserByEmail,
   createUser,

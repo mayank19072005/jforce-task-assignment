@@ -1,4 +1,4 @@
-/* Minimalist Clean Design System */
+
 
 * {
   box-sizing: border-box;
@@ -26,7 +26,7 @@ body {
   padding: 20px;
 }
 
-/* Base Cards */
+
 .auth-card,
 .dashboard-card {
   background-color: #ffffff;
@@ -39,12 +39,12 @@ body {
   animation: fadeIn 0.4s ease-in-out;
 }
 
-/* Dashboard can be slightly wider for tables */
+
 .dashboard-card {
   max-width: 850px;
 }
 
-/* Card Header titles */
+
 .auth-title,
 .tracker-title,
 .form-panel-title {
@@ -58,7 +58,7 @@ body {
   text-align: center;
 }
 
-/* Forms and Groups */
+
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -110,7 +110,7 @@ body {
   margin-top: 2px;
 }
 
-/* Buttons */
+
 .btn {
   width: 100%;
   padding: 10px 16px;
@@ -131,13 +131,13 @@ body {
   opacity: 0.9;
 }
 
-/* Button colors */
+
 .btn-login {
-  background-color: #48bb78; /* Clean green from mockup */
+  background-color: #48bb78; 
 }
 
 .btn-register {
-  background-color: #3182ce; /* Clean blue from mockup */
+  background-color: #3182ce; 
 }
 
 .btn-save {
@@ -160,7 +160,7 @@ body {
   color: #1f2937;
 }
 
-/* Navigation & Footer Links */
+
 .auth-footer-link {
   text-align: center;
   margin-top: 10px;
@@ -179,7 +179,7 @@ body {
   color: #1d4ed8;
 }
 
-/* Dashboard Styles */
+
 .dashboard-top-bar {
   display: flex;
   justify-content: space-between;
@@ -195,7 +195,7 @@ body {
   color: #111827;
 }
 
-/* Views & navigation */
+
 .dashboard-card-view {
   transition: opacity 0.3s;
   width: 100%;
@@ -233,7 +233,7 @@ body {
   line-height: 1.5;
 }
 
-/* Add / Edit Form Panel details */
+
 .view-header-row {
   display: flex;
   justify-content: space-between;
@@ -294,7 +294,7 @@ body {
   cursor: pointer;
 }
 
-/* Total Spent banner */
+
 .total-spent-card {
   background-color: #ebf5ff;
   border: 1px solid #bfdbfe;
@@ -318,7 +318,7 @@ body {
   color: #1e40af;
 }
 
-/* List container & history list */
+
 .expense-list-container {
   display: flex;
   flex-direction: column;
@@ -344,7 +344,7 @@ body {
 }
 
 .expense-item-title {
-  color: #48bb78; /* Green title matching mockup */
+  color: #48bb78; 
   font-size: 1.15rem;
   font-weight: bold;
 }
@@ -369,7 +369,7 @@ body {
   text-align: center;
 }
 
-/* Actions in tables */
+
 .actions-cell {
   display: flex;
   gap: 8px;
@@ -393,7 +393,7 @@ body {
   color: #dc2626;
 }
 
-/* Spinners & Utilities */
+
 .hidden {
   display: none !important;
 }
@@ -408,7 +408,7 @@ body {
   display: inline-block;
 }
 
-/* Toast Notifications Container */
+
 .notification-container {
   position: fixed;
   top: 20px;
@@ -455,7 +455,7 @@ body {
   color: #6b7280;
 }
 
-/* Loading Overlay */
+
 .global-loader {
   position: fixed;
   top: 0;

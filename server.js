@@ -12,22 +12,17 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'jforce-super-secret-key-987654';
 
-// Middlewares
 app.use(express.json());
 app.use(cookieParser());
 
-// Serve static frontend assets
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Email Validation Regex
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// API Endpoint: Register User
 app.post('/api/auth/register', async (req, res) => {
   try {
     const { username, password, email, fullName } = req.body;
 
-    // Server-side validations
     if (!username || !password || !email || !fullName) {
       return res.status(400).json({ error: 'All fields are required' });
     }
@@ -48,7 +43,6 @@ app.post('/api/auth/register', async (req, res) => {
       return res.status(400).json({ error: 'Full name must be at least 2 characters long' });
     }
 
-    // Check if user already exists
     const existingUserByUsername = await db.findUserByUsername(username);
     if (existingUserByUsername) {
       return res.status(400).json({ error: 'Username is already taken' });
@@ -59,11 +53,9 @@ app.post('/api/auth/register', async (req, res) => {
       return res.status(400).json({ error: 'Email is already registered' });
     }
 
-    // Hash the password
     const salt = bcrypt.genSaltSync(10);
     const hashedPassword = bcrypt.hashSync(password, salt);
 
-    // Save user to database
     const newUser = await db.createUser({
       username: username.trim(),
       password: hashedPassword,
@@ -82,43 +74,36 @@ app.post('/api/auth/register', async (req, res) => {
   }
 });
 
-// API Endpoint: Login User
 app.post('/api/auth/login', async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    // Validate inputs
     if (!username || !password) {
       return res.status(400).json({ error: 'Username and password are required' });
     }
 
-    // Find user by username
     const user = await db.findUserByUsername(username);
     if (!user) {
       return res.status(401).json({ error: 'Invalid username or password' });
     }
 
-    // Check password
     const isPasswordValid = bcrypt.compareSync(password, user.password);
     if (!isPasswordValid) {
       return res.status(401).json({ error: 'Invalid username or password' });
     }
 
-    // Create session JWT
     const token = jwt.sign(
       { id: user.id, username: user.username, email: user.email, fullName: user.fullName },
       JWT_SECRET,
       { expiresIn: '24h' }
     );
 
-    // Set cookie
     res.cookie('token', token, {
       httpOnly: true,
-      secure: false, // Set to true if deploying over HTTPS
-      maxAge: 24 * 60 * 60 * 1000 // 24 hours
+      secure: false,
+      maxAge: 24 * 60 * 60 * 1000
     });
 
-    // Send success response
     res.json({
       message: 'Login successful!',
       user: {
@@ -135,13 +120,11 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// API Endpoint: Logout User
 app.post('/api/auth/logout', (req, res) => {
   res.clearCookie('token');
   res.json({ message: 'Logged out successfully.' });
 });
 
-// Authentication Middleware
 function requireAuth(req, res, next) {
   const token = req.cookies.token;
   if (!token) {
@@ -158,7 +141,6 @@ function requireAuth(req, res, next) {
   }
 }
 
-// API Endpoint: Get Current User Profile (Verify Session)
 app.get('/api/auth/me', requireAuth, (req, res) => {
   res.json({
     user: {
@@ -170,7 +152,6 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
   });
 });
 
-// API Endpoint: Get User Expenses
 app.get('/api/expenses', requireAuth, async (req, res) => {
   try {
     const expenses = await db.getUserExpenses(req.user.id);
@@ -181,7 +162,6 @@ app.get('/api/expenses', requireAuth, async (req, res) => {
   }
 });
 
-// API Endpoint: Add User Expense
 app.post('/api/expenses', requireAuth, async (req, res) => {
   try {
     const { title, amount, category, date, description } = req.body;
@@ -214,13 +194,11 @@ app.post('/api/expenses', requireAuth, async (req, res) => {
   }
 });
 
-// API Endpoint: Update User Expense
 app.put('/api/expenses/:id', requireAuth, async (req, res) => {
   try {
     const expenseId = req.params.id;
     const { title, amount, category, date, description } = req.body;
 
-    // Validate if any fields are sent
     if (!title && !amount && !category && !date && description === undefined) {
       return res.status(400).json({ error: 'No fields provided for update' });
     }
@@ -252,7 +230,6 @@ app.put('/api/expenses/:id', requireAuth, async (req, res) => {
   }
 });
 
-// API Endpoint: Delete User Expense
 app.delete('/api/expenses/:id', requireAuth, async (req, res) => {
   try {
     const expenseId = req.params.id;
@@ -269,22 +246,17 @@ app.delete('/api/expenses/:id', requireAuth, async (req, res) => {
   }
 });
 
-// Fallback to index.html for single-page routing
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Connect to MongoDB and Start Express Server
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/jforce';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/jforce';
 
 console.log('Connecting to MongoDB...');
 mongoose.connect(MONGODB_URI)
   .then(async () => {
     console.log('Successfully connected to MongoDB.');
-    
-    // Run data migration (if MongoDB is empty and users.json exists)
     await migrateData();
-    
     app.listen(PORT, () => {
       console.log(`===================================================`);
       console.log(`   Server is running on http://localhost:${PORT}`);
